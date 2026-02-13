@@ -1,84 +1,84 @@
-# Project Base for Vaadin and Spring Boot
+# Twitter One
 
-This project can be used as a starting point to create your own Vaadin application with Spring Boot.
-It contains all the necessary configuration and some placeholder files to get you started.
+Clon simplificado de Twitter desarrollado en Java con Vaadin.
 
-The best way to create your own project based on this starter is [start.vaadin.com](https://start.vaadin.com/) - you can get only the necessary parts and choose the package naming you want to use.
+## 📋 Descripción
 
-## Running the Application
-There are two ways to run the application :  using `mvn spring-boot:run` or by running the `Application` class directly from your IDE.
+Twitter One es una aplicación web que replica las funcionalidades básicas de una red social tipo Twitter. Desarrollado como proyecto académico, implementa características esenciales como publicación de mensajes, seguimiento de usuarios y timeline personalizado utilizando tecnologías Java empresariales.
 
-You can use any IDE of your preference,but we suggest Eclipse or Intellij IDEA.
-Below are the configuration details to start the project using a `spring-boot:run` command. Both Eclipse and Intellij IDEA are covered.
+> ⚠️ **Estado del Proyecto**: Versión básica funcional pendiente de mejoras y ampliación de funcionalidades. Desarrollado con fines educativos.
 
-#### Eclipse
-- Right click on a project folder and select `Run As` --> `Maven build..` . After that a configuration window is opened.
-- In the window set the value of the **Goals** field to `spring-boot:run` 
-- You can optionally select `Skip tests` checkbox
-- All the other settings can be left to default
+## 🔧 Tecnologías
 
-Once configurations are set clicking `Run` will start the application
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Vaadin](https://img.shields.io/badge/Vaadin-00B4F0?style=for-the-badge&logo=vaadin&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
-#### Intellij IDEA
-- On the right side of the window, select Maven --> Plugins--> `spring-boot` --> `spring-boot:run` goal
-- Optionally, you can disable tests by clicking on a `Skip Tests mode` blue button.
+### Stack Técnico
 
-Clicking on the green run button will start the application.
+-  **Java** - Lenguaje de programación principal
+-  **Vaadin** - Framework web para interfaces de usuario
+-  **MySQL** - Sistema de gestión de base de datos
 
-After the application has started, you can view your it at http://localhost:8080/ in your browser.
+## ✨ Funcionalidades
 
+- **Registro y autenticación** de usuarios
+- **Publicación de tweets** (mensajes cortos)
+- **Timeline personalizado** con tweets de usuarios seguidos
+- **Sistema de seguimiento** (follow/unfollow)
+- **Perfil de usuario** con información básica
+- **Visualización de tweets** en tiempo real
 
-If you want to run the application locally in the production mode, use `spring-boot:run -Pproduction` command instead.
-### Running Integration Tests
+## 🚀 Instalación y Ejecución
 
-Integration tests are implemented using [Vaadin TestBench](https://vaadin.com/testbench). The tests take a few minutes to run and are therefore included in a separate Maven profile. We recommend running tests with a production build to minimize the chance of development time toolchains affecting test stability. To run the tests using Google Chrome, execute
+### Prerequisitos
+- Java 11 o superior
+- MySQL 8.0+
+- Maven
 
-`mvn verify -Pit,production`
+### Configuración de Base de Datos
 
-and make sure you have a valid TestBench license installed.
-
-Profile `it` adds the following parameters to run integration tests:
-```sh
--Dwebdriver.chrome.driver=path_to_driver
--Dcom.vaadin.testbench.Parameters.runLocally=chrome
+```sql
+CREATE DATABASE twitter_one;
 ```
 
-If you would like to run a separate test make sure you have added these parameters to VM Options of JUnit run configuration
+Configura las credenciales de MySQL en el archivo de configuración del proyecto.
 
-### Live Reload (optional)
+### Ejecución
 
-With live reload, you can see the results of your code changes immediately. 
-When you edit your Java code and recompile it, the application changes will be automatically reloaded and the browser is refreshed.
-This is done by leveraging [Spring Boot Developer Tools](https://docs.spring.io/spring-boot/docs/2.1.5.RELEASE/reference/html/using-boot-devtools.html). 
-To be able to see the changes in the browser tab, the page still needs to be reloaded. 
-That can also  be automated via a LiveReload browser extension. 
-One such extension for Google Chrome is [LiveReload](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei). 
-In Firefox, [LiveReload - Web extension](https://addons.mozilla.org/en-US/firefox/addon/livereload-web-extension/) can be used.
-You can find such similar extensions for other major browsers too.
-These extensions add an icon to your browser next to the address bar.
-To enable the extension, you should click that icon after you opened your application. 
+```bash
+# Clonar el repositorio
+git clone https://github.com/tu-usuario/twitter-one.git
+cd twitter-one
 
-You can find more information at [Live Reload in Spring Boot Applications](https://vaadin.com/docs/flow/workflow/tutorial-spring-boot-live-reload.html) document.
+# Compilar y ejecutar con Maven
+mvn clean install
+mvn spring-boot:run
+```
 
-## Structure
+Accede a la aplicación en `http://localhost:8080`
 
-Vaadin web applications are full-stack and include both client-side and server-side code in the same project.
+## 🎯 Características Técnicas
 
-| Directory | Description |
-| :--- | :--- |
-| `frontend/` | Client-side source directory |
-| &nbsp;&nbsp;&nbsp;&nbsp;`index.html` | HTML template |
-| &nbsp;&nbsp;&nbsp;&nbsp;`index.ts` | Frontend entrypoint |
-| &nbsp;&nbsp;&nbsp;&nbsp;`main-layout.ts` | Main layout Web Component (optional) |
-| &nbsp;&nbsp;&nbsp;&nbsp;`views/` | UI views Web Components (TypeScript / HTML) |
-| &nbsp;&nbsp;&nbsp;&nbsp;`styles/` | Styles directory (CSS) |
-| `src/main/java/<groupId>/` | Server-side source directory |
-| &nbsp;&nbsp;&nbsp;&nbsp;`Application.java` | Server entrypoint |
-| &nbsp;&nbsp;&nbsp;&nbsp;`AppShell.java` | application-shell configuration |
+- **Arquitectura MVC** con separación de capas
+- **Persistencia de datos** con JPA/Hibernate
+- **Interfaz reactiva** mediante componentes Vaadin
+- **Gestión de sesiones** de usuario
+- **Validación de datos** en frontend y backend
 
-## More Information
+## 👥 Autores
 
-- [Vaadin Documentation](https://vaadin.com/docs) 
-- [Using Vaadin and Spring](https://vaadin.com/docs/v14/flow/spring/tutorial-spring-basic.html) article
-- [Quick Start Guide](https://vaadin.com/docs/v15/flow/typescript/quick-start-guide.html) for Vaadin applications.
+- **Raúl Martínez Gutiérrez**
+- **Adrián Martínez Granados**
 
+## ⚖️ Nota Legal
+
+Este proyecto fue desarrollado con fines exclusivamente educativos como parte de la formación académica. No tiene afiliación oficial con Twitter/X ni pretende infringir marcas registradas. Todas las funcionalidades fueron implementadas desde cero sin utilizar código propietario.
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
+
+---
+
+*Proyecto académico - Modelado y Diseño de Software 1*
